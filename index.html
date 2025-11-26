@@ -6,8 +6,59 @@
         <title>Etch A Sketch</title>
     </head>
     <body>
+        <button id="reset">Reset</button>
         <div id="container">
-            <div id="square"></div>
         </div>
+
+        <script>
+            let container = document.getElementById("container")
+            let square = document.getElementById("square")
+            let reset = document.getElementById("reset")
+            let body = document.querySelector("body")
+
+            for (let i = 0; i < 16; i++) {
+                let row = document.createElement("div")
+                row.className = "row"
+                container.appendChild(row)
+                function squareRow() {
+                    let squares = document.createElement("div")
+                    squares.className = "squares"
+                    row.appendChild(squares)
+                    squares.addEventListener("mouseover", () => squares.style.backgroundColor = "black")
+                }
+                for (let i = 0; i < 16; i++) {
+                    squareRow()
+                }
+            }
+
+            function resetGrid() {
+                let num = prompt("Please enter the number of boxes you would like to be displayed on each side of the grid.")
+                if (Number(num) > 100) {
+                    return alert("Please select a number less than 100")
+                } else if (Number(num) == "") {
+                    return alert("Please select a number")
+                }
+                body.removeChild(container)
+                container = document.createElement("div")
+                container.id = "container"
+                body.appendChild(container)
+                for (let i = 0; i < num; i++) {
+                    let row = document.createElement("div")
+                    row.className = "row"
+                    container.appendChild(row)
+                    function squareRow() {
+                        let squares = document.createElement("div")
+                        squares.className = "squares"
+                        row.appendChild(squares)
+                        squares.addEventListener("mouseover", () => squares.style.backgroundColor = "black")
+                    }
+                    for (let i = 0; i < num; i++) {
+                        squareRow()
+                    }
+                }
+            }
+
+            reset.addEventListener("click", resetGrid)
+        </script>
     </body>
 </html>
